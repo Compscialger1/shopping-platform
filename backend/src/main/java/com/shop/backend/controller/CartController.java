@@ -53,20 +53,16 @@ public class CartController {
     public ResponseEntity<?> add(@RequestBody Map<String, Object> body, HttpServletRequest req) {
         User user = currentUser(req);
         if (body.get("productId") == null || body.get("quantity") == null) {
-            return ResponseEntity.badRequest().body("productId and quantity required");
+            throw new IllegalArgumentException("productId and quantity required");
         }
         Long productId = ((Number) body.get("productId")).longValue();
         int quantity = ((Number) body.get("quantity")).intValue();
 
         if (productRepo.findById(productId).isEmpty()) {
-            return ResponseEntity.status(404).body("product not found");
+            throw new IllegalArgumentException("product not found");
         }
 
-        try {
-            cartService.addItem(user.getId(), productId, quantity);
-        } catch (IllegalArgumentException ex) {
-            return ResponseEntity.badRequest().body(ex.getMessage());
-        }
+        cartService.addItem(user.getId(), productId, quantity);
         return ResponseEntity.ok(cartService.getCart(user.getId()));
     }
 
