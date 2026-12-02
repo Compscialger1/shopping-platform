@@ -1,0 +1,26 @@
+services:
+  db-primary:
+    image: mariadb:11.4
+    container_name: db-primary
+    command: --server-id=1 --log-bin=mysql-bin --binlog-format=ROW
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpass
+    ports:
+      - "3306:3306"
+    volumes:
+      - primary-data:/var/lib/mysql
+
+  db-replica:
+    image: mariadb:11.4
+    container_name: db-replica
+    command: --server-id=2 --log-bin=mysql-bin --binlog-format=ROW --relay-log=relay-bin --log-slave-updates=1 --read-only=1
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpass
+    ports:
+      - "3307:3306"
+    volumes:
+      - replica-data:/var/lib/mysql
+
+volumes:
+  primary-data:
+  replica-data:
