@@ -2,8 +2,8 @@
  * Generic studio photos matched by keywords in the product name. The API has no
  * image field, so these are presentation only; unmatched names get a neutral tile.
  */
-const files = import.meta.glob<string>('../assets/products/*.webp', { eager: true, import: 'default' })
 
+const files = import.meta.glob<string>('../../assets/products/*.webp', { eager: true, import: 'default' })
 const IMAGES: Record<string, string> = {}
 for (const [path, url] of Object.entries(files)) {
   IMAGES[path.split('/').pop()!.replace(/\.webp$/, '')] = url
