@@ -1,0 +1,9 @@
+[mysqld]
+server-id=2
+datadir=/var/lib/mysql-replica
+port=3307
+socket=/var/lib/mysql-replica/mysql.sock
+log-bin=mysql-bin
+binlog-format=ROW
+relay-log=relay-bin
+read_only=1
