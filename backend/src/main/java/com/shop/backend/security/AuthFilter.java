@@ -16,8 +16,7 @@ public class AuthFilter implements Filter {
 
     private final UserRepository userRepo;
 
-    // paths that do NOT require auth
-    private static final Set<String> PUBLIC = Set.of("/health", "/catalog", "/auth/login");
+    private static final Set<String> PUBLIC = Set.of("/health", "/catalog", "/auth/login", "/auth/register");
 
     public AuthFilter(UserRepository userRepo) {
         this.userRepo = userRepo;
@@ -30,9 +29,21 @@ public class AuthFilter implements Filter {
         HttpServletRequest request = (HttpServletRequest) req;
         HttpServletResponse response = (HttpServletResponse) res;
 
+        // CORS headers on every response
+        response.setHeader("Access-Control-Allow-Origin", "*");
+        response.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+        response.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type, Idempotency-Key");
+        response.setHeader("Access-Control-Max-Age", "3600");
+
+        // Let CORS preflight through directly
+        if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
+            response.setStatus(200);
+            return;
+        }
+
         String path = request.getRequestURI();
 
-        if (PUBLIC.contains(path) || path.startsWith("/h2")) {
+        if (PUBLIC.contains(path) || path.startsWith("/catalog") || path.startsWith("/h2")) {
             chain.doFilter(req, res);
             return;
         }

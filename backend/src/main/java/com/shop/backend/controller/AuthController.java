@@ -2,11 +2,13 @@ package com.shop.backend.controller;
 
 import com.shop.backend.dto.LoginRequest;
 import com.shop.backend.dto.LoginResponse;
+import com.shop.backend.dto.RegisterRequest;
 import com.shop.backend.entity.User;
 import com.shop.backend.repository.UserRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.*;
+import com.shop.backend.dto.RegisterRequest;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -45,4 +47,18 @@ public class AuthController {
 
         return ResponseEntity.ok(new LoginResponse(token, user.getId(), user.getUsername()));
     }
+    @PostMapping("/register")
+public ResponseEntity<?> register(@RequestBody RegisterRequest req) {
+    if (req.getUsername() == null || req.getPassword() == null) {
+        return ResponseEntity.badRequest().body("username and password required");
+    }
+    if (userRepo.findByUsername(req.getUsername()).isPresent()) {
+        return ResponseEntity.status(409).body("username already exists");
+    }
+    User user = new User();
+    user.setUsername(req.getUsername());
+    user.setPassword(encoder.encode(req.getPassword()));
+    userRepo.save(user);
+    return ResponseEntity.ok("registered");
+}
 }

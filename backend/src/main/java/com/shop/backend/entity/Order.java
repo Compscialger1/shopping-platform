@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-
+import jakarta.persistence.FetchType;
 @Entity
 @Table(name = "orders")
 public class Order {
@@ -24,8 +24,9 @@ public class Order {
     @Column(unique = true)
     private String idempotencyKey;
 
-    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<OrderItem> items = new ArrayList<>();
+
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+private List<OrderItem> items = new ArrayList<>();
 
     public Order() {}
 
