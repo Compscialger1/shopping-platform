@@ -1,0 +1,10 @@
+{
+  "description": "A polished online store where shoppers can browse products, manage their cart, place orders, and track purchase history in one convenient account.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
