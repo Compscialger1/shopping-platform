@@ -3,7 +3,7 @@
 **Team:** Equipe 2
 
 **Members:**
-- ZIOUECHE Hasnaa Nour
+- ZIOUECHE Hasnaa Nour @jazzdp
 - MOUSLI Asma
 - DJEDAA Nesrine
 - ZEGGOUR Rayane Nazih
